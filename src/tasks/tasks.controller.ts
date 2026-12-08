@@ -10,8 +10,9 @@ import {
 } from '@nestjs/common';
 import { TasksService } from './tasks.service.js';
 import type { Task, TaskStatus } from './task.model.js';
-import type { CreateTaskDto } from './dto/create-task.dto.js';
-import type { GetTasksFilterDto } from './dto/get-tasks-filter.dto.js';
+import { CreateTaskDto } from './dto/create-task.dto.js';
+import { GetTasksFilterDto } from './dto/get-tasks-filter.dto.js';
+import { UpdateTaskStatusDto } from './dto/update-task-status.dto.js';
 
 @Controller('tasks')
 export class TasksController {
@@ -43,8 +44,8 @@ export class TasksController {
   @Patch(':id/status')
   updateStatus(
     @Param('id') id: string,
-    @Body('status') status: TaskStatus,
+    @Body() updateTaskStatusDto: UpdateTaskStatusDto,
   ): Task | undefined {
-    return this.tasksService.updateStatus(id, status);
+    return this.tasksService.updateStatus(id, updateTaskStatusDto.status);
   }
 }

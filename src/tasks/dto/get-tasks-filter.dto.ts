@@ -1,4 +1,12 @@
+import { IsEnum, IsOptional, IsString } from 'class-validator';
+import { TaskStatus } from '../task.model.js';
+
 export class GetTasksFilterDto {
-  status?: string;
+  @IsEnum(TaskStatus)
+  @IsOptional()
+  status?: TaskStatus;
+
+  @IsOptional()
+  @IsString()
   search?: string;
 }
